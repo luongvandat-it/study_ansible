@@ -28,3 +28,6 @@ ansible all -m apt -a "name=containerd state=latest" --become --ask-become-pass
 
 # update all packages
 ansible all -m apt -a "upgrade=dist" --become --ask-become-pass
+
+# run a manifest file
+ansible-playbook --ask-become-pass install_apache.yml
