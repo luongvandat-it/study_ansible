@@ -31,3 +31,12 @@ ansible all -m apt -a "upgrade=dist" --become --ask-become-pass
 
 # run a manifest file
 ansible-playbook --ask-become-pass install_apache.yml
+
+# list tags of a playbook
+ansible-playbook --list-tags install_apache.yml
+
+# run a specific tag
+ansible-playbook tags hola --ask-become-pass install_apache.yml
+
+# run many tags
+ansible-playbook tags "hola,halo" --ask-become-pass install_apache.yml

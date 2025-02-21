@@ -1,8 +1,11 @@
 ---
+# if want specific group hosts: ubuntu
 - hosts: all
   become: true
+  # pre_tasks: (and if re_tasks should add tags: always)
   tasks:
     - name: install apache and php package
+      tags: hola
       package:
         update_cache: yes
         name:
