@@ -12,3 +12,30 @@
           - "{{ apache_package }}"
           - "{{ php_package }}"
         state: latest
+      changed_when: false
+    
+    - name: make sure apache service started
+      service:
+        name: apache2
+        state: started 
+        enabled: yes
+
+    - name: copy index file to server
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: 0644
+    
+    - name: change index file
+      tags: html
+      lineinfile:
+        path: /var/www/html/index.html
+        regexp: '^Bello'
+        line: 'Welcome to the Apache server'
+      # register: httpd
+      notify: restart_apache
+    
+    
+        

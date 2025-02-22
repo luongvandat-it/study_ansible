@@ -2,6 +2,9 @@
 # -m for module
 # -a for arguments
 
+# install ssh
+sudo apt update && sudo apt install openssh-server -y
+
 # manual ping to servers
 ansible all --key-file ~/.ssh/ansible -i inventory -m ping
 
@@ -40,3 +43,23 @@ ansible-playbook tags hola --ask-become-pass install_apache.yml
 
 # run many tags
 ansible-playbook tags "hola,halo" --ask-become-pass install_apache.yml
+
+# get list users in system
+cat /etc/passwd
+tail /etc/passwd
+
+# copy config ssh
+sudo cp /etc/ssh/sshd_config sshd_config_ubuntu.j2
+
+# create a user
+sudo useradd --system --group --home /home/semaphore semaphore
+
+# install mariadb
+sudo apt install mariadb-server
+
+# add secure for db
+sudo mysql_secure_installation
+
+# create a user and grant permission for that user
+grant all privileges on semaphore_db.* to semaphore_user@localhost IDENTIFIED BY '111';
+flush privileges;

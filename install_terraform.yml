@@ -1,0 +1,16 @@
+---
+- hosts: workstation
+  become: true
+  tasks:
+    - name: install unzip
+      package:
+        name: unzip
+
+    - name: download and extract Apache Kafka
+      unarchive:
+        src: https://releases.hashicorp.com/terraform/1.10.5/terraform_1.10.5_linux_amd64.zip
+        dest: /usr/local/bin
+        remote_src: yes
+        owner: root
+        group: root
+        mode: 0755

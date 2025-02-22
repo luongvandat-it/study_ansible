@@ -1,0 +1,21 @@
+---
+- hosts: all
+  become: true
+  tasks:
+    - name: create simon user
+      tags: user,permissions
+      user:
+        name: simon
+        groups: root
+    
+    - name: add ssh key for simon
+      authorized_key:
+        user: simon
+        key: "ansible"
+
+    - name: add sudoers file for simon
+      copy: 
+        src: sudoers_simon
+        dest: /etc/sudoers.d/simon
+        owner: root
+        group: root
